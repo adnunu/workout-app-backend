@@ -10,7 +10,7 @@ def seed_database():
         db.drop_all()
         db.create_all()
         
-        print("🌱 Seeding database...")
+        print("Seeding database...")
         
         exercises = [
             Exercise(name="Bench Press", category="strength", equipment_needed=True),
@@ -30,7 +30,7 @@ def seed_database():
             db.session.add(exercise)
         
         db.session.commit()
-        print(f"✅ Created {len(exercises)} exercises")
+        print(f" Created {len(exercises)} exercises")
         
         workouts = [
             Workout(date=date.today() - timedelta(days=2), duration_minutes=45, notes="Upper body focus - great session!"),
@@ -44,7 +44,7 @@ def seed_database():
             db.session.add(workout)
         
         db.session.commit()
-        print(f"✅ Created {len(workouts)} workouts")
+        print(f" Created {len(workouts)} workouts")
         
         workout_exercises = [
             WorkoutExercise(workout_id=1, exercise_id=1, reps=10, sets=3),
@@ -66,10 +66,10 @@ def seed_database():
             db.session.add(we)
         
         db.session.commit()
-        print(f"✅ Created {len(workout_exercises)} workout-exercise associations")
+        print(f" Created {len(workout_exercises)} workout-exercise associations")
         
-        print("\n🎉 Database seeding complete!")
-        print(f"\n📊 Summary:")
+        print("\n Database seeding complete!")
+        print(f"\n Summary:")
         print(f"   - Exercises: {Exercise.query.count()}")
         print(f"   - Workouts: {Workout.query.count()}")
         print(f"   - Workout Exercises: {WorkoutExercise.query.count()}")
